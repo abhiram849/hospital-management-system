@@ -146,7 +146,7 @@ gunicorn app:app
 
 ## 👨‍💻 Author
 
-**Abhiram** 
+**Abhiram** \\
 📧 Email: devaruppulaabhiram71@gmail.com
 🔗 LinkedIn: https://www.linkedin.com/in/devaruppulaabhiram/ 
 
