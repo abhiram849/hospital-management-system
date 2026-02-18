@@ -1,197 +1,165 @@
-<!-- Improved compatibility of back to top link -->
-<a id="readme-top"></a>
+# 🏥 Hospital Management System
 
-<br />
-<div align="center">
-  <h3 align="center">HOSPITAL DATABASE MANAGEMENT SYSTEM</h3>
-
-  <p align="center">
-    A full-stack hospital workflow management system built with Flask, Firebase, and SQLite.
-    <br />
-    <br />
-    <a href="https://github.com/sniphex/hospital-management-system">View Repository</a>
-    ·
-    <a href="https://github.com/sniphex/hospital-management-system/issues">Report Bug</a>
-    ·
-    <a href="https://github.com/sniphex/hospital-management-system/issues">Request Feature</a>
-  </p>
-</div>
+A full-stack Hospital Management System built using Flask, Firebase, SQLite, and SendGrid.
 
 ---
 
-## 📑 Table of Contents
-<details>
-  <summary>Expand</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#architecture">Architecture</a></li>
-        <li><a href="#built-with">Built With</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting Started</a>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation</a></li>
-      </ul>
-    </li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ol>
-</details>
+## 🚀 Features
+
+- 🔐 Admin & User Authentication (Firebase)
+- 👨‍⚕️ Doctor Management (Firestore)
+- 🧑‍🤝‍🧑 Patient Management (Firestore)
+- 📅 Appointment Booking (SQLite)
+- 📧 Email Notifications (SendGrid)
+- 🔒 Role-Based Access Control
+- 🎨 Responsive UI (Bootstrap)
 
 ---
 
-## About The Project
+## 🛠 Tech Stack
 
-The **Hospital Management System** is a backend-focused full-stack application designed to manage hospital workflows such as patient registration, doctor management, and appointment scheduling.
+**Backend**
+- Python (Flask)
+- Firebase Admin SDK
 
-The project focuses on **real-world backend concerns**:
-- authentication
-- session handling
-- database separation
-- cloud deployment
-- production debugging
+**Database**
+- Firebase Firestore (Users, Doctors, Patients)
+- SQLite (Appointments)
 
-This is not a demo UI project — it is an **engineering-driven system**.
+**Email Service**
+- SendGrid API
 
-### Key Capabilities
-- Firebase Authentication for user accounts
-- Role-based access control
-- Patient and doctor management
-- Appointment booking and history
-- Email notifications via SendGrid
-- Cloud deployment on Render
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+**Frontend**
+- HTML
+- CSS
+- Bootstrap
+- JavaScript
 
 ---
 
-## Architecture
+## 📂 Project Structure
 
-The system follows a clean client-server architecture with clear separation of responsibilities.
-Browser (HTML / JS)
-|
-| HTTP Requests (JSON)
-v
-Flask Backend (Render)
-|
-|-- Firebase Authentication
-|-- Firestore (Users, Patients, Doctors)
-|-- SQLite (Appointments)
-|
-|-- SendGrid (Email Notifications)
-
-
-### Design Rationale
-- **Firebase** handles authentication and scalable user data
-- **SQLite** stores transactional appointment records
-- **Flask** acts as the orchestration layer
-- **SendGrid** handles asynchronous email delivery
-
-This separation keeps the system maintainable and production-ready.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+```
+hospital-management-system/
+│
+├── app.py
+├── requirements.txt
+├── static/
+├── package/
+├── hospital.db
+├── .env (not committed)
+└── README.md
+```
 
 ---
 
-## Built With
+## ⚙️ Setup Instructions
 
-* **Backend**: Python, Flask  
-* **Authentication**: Firebase Authentication  
-* **Databases**: Firestore, SQLite  
-* **Email Service**: SendGrid  
-* **Deployment**: Render  
-* **Version Control**: Git, GitHub  
+### 1️⃣ Clone the Repository
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+```
+git clone https://github.com/abhiram849/hospital-management-system.git
+cd hospital-management-system
+```
 
 ---
 
-## Getting Started
+### 2️⃣ Create Virtual Environment
 
-### Prerequisites
-
-- Python 3.9+
-- Git
-- Firebase project with Admin SDK credentials
-- SendGrid API key
-
-### Installation
-
-1. Clone the repository
-   ```sh
-   git clone https://github.com/sniphex/hospital-management-system.git
-2. Create and activate virtual environment
-
+Windows:
+```
 python -m venv venv
+venv\Scripts\activate
+```
+
+Mac/Linux:
+```
+python3 -m venv venv
 source venv/bin/activate
+```
 
+---
 
-3. Install dependencies
+### 3️⃣ Install Dependencies
 
+```
 pip install -r requirements.txt
+```
 
+---
 
-4. Set environment variables (Render or local .env)
+### 4️⃣ Create `.env` File
 
-SECRET_KEY=your_secret_key
-SENDGRID_API_KEY=your_sendgrid_key
-FROM_EMAIL=your_email
-FIREBASE_CREDENTIALS=<firebase_json_string>
+Create a file named `.env` in the root folder and add:
 
+```
+SECRET_KEY=your-secret-key
+ADMIN_EMAIL=admin@hospital.com
+ADMIN_PASSWORD=admin_password
+SENDGRID_API_KEY=your-sendgrid-api-key
+FROM_EMAIL=your-email@hospital.com
+FIREBASE_CREDENTIALS=path-to-your-firebase-json
+```
 
-5. Run the app
+⚠ Do NOT commit this file to GitHub.
 
+---
+
+### 5️⃣ Run the Application
+
+```
 python app.py
+```
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+App will run at:
 
-### Usage
+```
+http://localhost:10000
+```
 
-Admin can log in and manage doctors
+---
 
-Receptionist can register patients
+## 🔐 Security Notes
 
-Appointments can be booked and tracked
+- Firebase service account key is NOT included in repository
+- `.env` file is ignored using `.gitignore`
+- Secrets must be configured locally or in hosting environment
 
-Patients receive email confirmations
+---
 
-Appointment history is maintained securely
+## 🌍 Deployment
 
-This system mirrors real hospital front-desk workflows.
+This application can be deployed on:
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+- Render
+- Railway
+- Azure
+- Heroku (legacy support)
 
-## Roadmap
+For production, use:
 
- Firebase Authentication
-        ||
- Appointment booking
-        ||
- Email notifications
-        ||
- Cloud deployment
-        ||
- Improved role-based dashboards
-        ||
- Audit logs
-        ||
- Analytics and reporting
+```
+gunicorn app:app
+```
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+---
 
-## Contact
+## 👨‍💻 Author
 
-Abhirami Suresh
-📧 Email: aamisuresh03@gmail.com
-🔗 LinkedIn: www.linkedin.com/in/abhirami-suresh-22b594250
+**Abhiram** 
+📧 Email: devaruppulaabhiram71@gmail.com
+🔗 LinkedIn: https://www.linkedin.com/in/devaruppulaabhiram/ 
 
-## Project Link:
-https://github.com/sniphex/hospital-management-system
+---
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+## 📌 Future Improvements
 
+- Convert SQLite to PostgreSQL
+- Add Docker support
+- Improve UI/UX
+- Add analytics dashboard
+- Implement audit logging
+
+---
+
+⭐ If you like this project, give it a star!
